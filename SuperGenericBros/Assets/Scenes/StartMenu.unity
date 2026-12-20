@@ -2799,7 +2799,12 @@ MonoBehaviour:
 
 
 
-    R: Restart after game over'
+    ESC: Pauses the game
+
+
+
+    R: Restart after
+    game over'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6909d76f98e985744910bdeebdc36200, type: 2}
   m_sharedMaterial: {fileID: 6103725236913061818, guid: 6909d76f98e985744910bdeebdc36200, type: 2}

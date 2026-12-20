@@ -16,7 +16,9 @@ public class GameManager : MonoBehaviour
     public string StartMenu;
     public GameObject PausePanel;
     public GameObject SettingsPanel;
+    public Toggle FullscreenToggle;
     public Slider VolumeSlider;
+    private float playTime;
     private bool isPaused;
     private List<Danger> allDangers = new List<Danger>();
     void Awake()
@@ -34,6 +36,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         SettingsPanel.SetActive(false);
         VolumeSlider.value = PlayerPrefs.GetFloat("Volume", 1f);
+        FullscreenToggle.isOn = PlayerPrefs.GetInt("Fullscreen", 0) == 1;
     }
     void Update()
     {
@@ -46,6 +49,8 @@ public class GameManager : MonoBehaviour
             else
                 Pause();
         }
+        if (GameState == State.Playing)
+            playTime += Time.deltaTime;
 
         if (GameState != State.Playing && Input.GetKeyDown(KeyCode.R))
             Restart();
@@ -56,8 +61,7 @@ public class GameManager : MonoBehaviour
         GameState = State.Won;
         StopDangers();
         AudioManager.Instance.WinPlay();
-        StatusText.text = "We're rich!";
-        Debug.Log("Win");
+        StatusText.text = "You did it!\nTime: " + playTime.ToString("F1") + "s!"; Debug.Log("Win");
         RestartButton.SetActive(true);
         MenuButton.SetActive(true);
     }
@@ -106,6 +110,13 @@ public class GameManager : MonoBehaviour
         AudioListener.volume = value;
         PlayerPrefs.SetFloat("Volume", value);
     }
+
+    public void SetFullscreen(bool value)
+    {
+        Screen.fullScreen = value;
+        PlayerPrefs.SetInt("Fullscreen", value ? 1 : 0);
+    }
+
     public void GoMenu()
     {
         Time.timeScale = 1f;
