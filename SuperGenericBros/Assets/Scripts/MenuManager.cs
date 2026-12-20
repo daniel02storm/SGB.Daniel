@@ -7,16 +7,25 @@ public class MenuManager : MonoBehaviour
     public string GameScene;
     public GameObject SettingsPanel;
     public Slider VolumeSlider;
+    public Toggle FullscreenToggle;
 
     void Start()
     {
         float savedVolume = PlayerPrefs.GetFloat("Volume", 1f);
         VolumeSlider.value = savedVolume;
         AudioListener.volume = savedVolume;
+        bool savedFullscreen = PlayerPrefs.GetInt("Fullscreen", 0) == 1;
+        FullscreenToggle.isOn = savedFullscreen;
+        Screen.fullScreen = savedFullscreen;
     }
     public void StartGame()
     {
         SceneManager.LoadSceneAsync(GameScene);
+    }
+    public void SetFullscreen(bool value)
+    {
+        Screen.fullScreen = value;
+        PlayerPrefs.SetInt("Fullscreen", value ? 1 : 0);
     }
     public void Quit()
     {
