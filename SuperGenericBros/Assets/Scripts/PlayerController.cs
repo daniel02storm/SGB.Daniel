@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     public Transform GroundCheck;
     public LayerMask GroundLayer;
     private float moveInput;
+    public float BounceForce = 5f;
     private bool isGrounded;
     private bool canDoubleJump;
     private SpriteRenderer playerSprite;
@@ -31,6 +32,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
         moveInput = Input.GetAxisRaw("Horizontal");
+        FlipSprite();
         CheckGround();
         Jump();
     }
@@ -41,6 +43,13 @@ public class PlayerController : MonoBehaviour
     private void Move()
     {
         RB.linearVelocity = new Vector2(moveInput * MoveSpeed, RB.linearVelocity.y);
+    }
+    private void FlipSprite()
+    {
+        if (moveInput > 0)
+            playerSprite.flipX = false;
+        else if (moveInput < 0)
+            playerSprite.flipX = true;
     }
     private void CheckGround()
     {
@@ -63,6 +72,11 @@ public class PlayerController : MonoBehaviour
                 canDoubleJump = false;
             }
         }
+    }
+    public void Bounce()
+    {
+        RB.linearVelocity = new Vector2(RB.linearVelocity.x, BounceForce);
+        canDoubleJump = true;
     }
     public void Die()
     {

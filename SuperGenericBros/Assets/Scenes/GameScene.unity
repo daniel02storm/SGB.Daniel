@@ -2458,6 +2458,7 @@ MonoBehaviour:
   GroundLayer:
     serializedVersion: 2
     m_Bits: 256
+  BounceForce: 3.2
 --- !u!1001 &471452933
 PrefabInstance:
   m_ObjectHideFlags: 0
