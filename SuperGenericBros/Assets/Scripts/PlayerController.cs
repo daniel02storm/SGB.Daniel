@@ -14,11 +14,13 @@ public class PlayerController : MonoBehaviour
     private bool canDoubleJump;
     private SpriteRenderer playerSprite;
     private Rigidbody2D RB;
+    private Animator animator;
     public event Action Died;
     void Awake()
     {
         RB = GetComponent<Rigidbody2D>();
         playerSprite = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
         if (RB == null)
             Debug.LogError("Rigidbody2D saknas");
         if (GroundCheck == null)
@@ -29,11 +31,15 @@ public class PlayerController : MonoBehaviour
         if (GameManager.Instance != null && GameManager.Instance.GameState != State.Playing)
         {
             moveInput = 0f;
+            animator.SetBool("IsRunning", false);
             return;
         }
         moveInput = Input.GetAxisRaw("Horizontal");
         FlipSprite();
+        animator.SetBool("IsRunning", moveInput != 0);
         CheckGround();
+        animator.SetBool("IsGrounded", isGrounded);
+        animator.SetFloat("YSpeed", RB.linearVelocity.y);
         Jump();
     }
     void FixedUpdate()
