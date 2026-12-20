@@ -11818,8 +11818,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -141.97, y: 304}
-  m_SizeDelta: {x: 1636.0642, y: 325}
+  m_AnchoredPosition: {x: -100, y: 300}
+  m_SizeDelta: {x: 1636.0642, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2072734984
 MonoBehaviour:
@@ -11841,16 +11841,20 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'A / D or arrows: Move
+  m_text: '      Controls
 
 
 
-    Space: Jump (press twice for a double jump)
+    A / D or arrows: Move
 
 
 
-    R:
-    Restart after game over'
+    Space: Jump (press
+    twice for a double jump)
+
+
+
+    R: Restart after game over'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6909d76f98e985744910bdeebdc36200, type: 2}
   m_sharedMaterial: {fileID: 6103725236913061818, guid: 6909d76f98e985744910bdeebdc36200, type: 2}

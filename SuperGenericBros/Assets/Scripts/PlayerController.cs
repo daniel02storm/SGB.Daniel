@@ -11,7 +11,8 @@ public class PlayerController : MonoBehaviour
     private float moveInput;
     public float BounceForce = 5f;
     private bool isGrounded;
-    private bool canDoubleJump;
+    private int extraJumps;
+    private bool assist;
     private SpriteRenderer playerSprite;
     private Rigidbody2D RB;
     private Animator animator;
@@ -21,6 +22,7 @@ public class PlayerController : MonoBehaviour
         RB = GetComponent<Rigidbody2D>();
         playerSprite = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+        assist = PlayerPrefs.GetInt("Assist", 0) == 1;
         if (RB == null)
             Debug.LogError("Rigidbody2D saknas");
         if (GroundCheck == null)
@@ -71,20 +73,20 @@ public class PlayerController : MonoBehaviour
             {
                 RB.linearVelocity = new Vector2(RB.linearVelocity.x, JumpForce);
                 AudioManager.Instance.JumpPlay();
-                canDoubleJump = true;
+                extraJumps = assist ? 2 : 1;
             }
-            else if (canDoubleJump)
+            else if (extraJumps > 0)
             {
                 RB.linearVelocity = new Vector2(RB.linearVelocity.x, JumpForce);
                 AudioManager.Instance.JumpPlay();
-                canDoubleJump = false;
+                extraJumps--;
             }
         }
     }
     public void Bounce()
     {
         RB.linearVelocity = new Vector2(RB.linearVelocity.x, BounceForce);
-        canDoubleJump = true;
+        extraJumps = assist ? 2 : 1;
     }
     public void Die()
     {

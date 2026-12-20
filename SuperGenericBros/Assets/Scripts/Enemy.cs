@@ -19,6 +19,8 @@ public class Enemy : Danger
         startPlace = transform.position.x;
         RB = GetComponent<Rigidbody2D>();
         enemySprite = GetComponentInChildren<SpriteRenderer>();
+        if (PlayerPrefs.GetInt("Assist", 0) == 1)
+            ZoomSpeed = ZoomSpeed * 0.5f;
     }
 
     void Update()
