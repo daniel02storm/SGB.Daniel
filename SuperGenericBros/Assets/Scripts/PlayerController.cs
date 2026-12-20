@@ -28,6 +28,8 @@ public class PlayerController : MonoBehaviour
     }
     void Update()
     {
+        if (Time.timeScale == 0f) return;
+
         if (GameManager.Instance != null && GameManager.Instance.GameState != State.Playing)
         {
             moveInput = 0f;
