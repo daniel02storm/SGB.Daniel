@@ -19,6 +19,8 @@ public class GameManager : MonoBehaviour
     public Toggle FullscreenToggle;
     public Slider VolumeSlider;
     private float playTime;
+    public GameObject NextLevelButton;
+    public string NextLevel;
     private bool isPaused;
     private List<Danger> allDangers = new List<Danger>();
     void Awake()
@@ -37,6 +39,9 @@ public class GameManager : MonoBehaviour
         SettingsPanel.SetActive(false);
         VolumeSlider.value = PlayerPrefs.GetFloat("Volume", 1f);
         FullscreenToggle.isOn = PlayerPrefs.GetInt("Fullscreen", 0) == 1;
+
+        if (NextLevelButton != null)
+            NextLevelButton.SetActive(false);
     }
     void Update()
     {
@@ -64,6 +69,9 @@ public class GameManager : MonoBehaviour
         StatusText.text = "You did it!\nTime: " + playTime.ToString("F1") + "s!"; Debug.Log("Win");
         RestartButton.SetActive(true);
         MenuButton.SetActive(true);
+
+        if (NextLevelButton != null && !string.IsNullOrEmpty(NextLevel))
+            NextLevelButton.SetActive(true);
     }
     public void Restart()
     {
@@ -88,6 +96,12 @@ public class GameManager : MonoBehaviour
         PausePanel.SetActive(true);
     }
 
+    public void GoNextLevel()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(NextLevel);
+    }
+    
     public void Resume()
     {
         isPaused = false;
