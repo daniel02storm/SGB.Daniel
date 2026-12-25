@@ -87,6 +87,7 @@ public class PlayerController : MonoBehaviour
     {
         RB.linearVelocity = new Vector2(RB.linearVelocity.x, BounceForce);
         extraJumps = assist ? 2 : 1;
+        AudioManager.Instance.BouncePlay();
     }
     public void Die()
     {

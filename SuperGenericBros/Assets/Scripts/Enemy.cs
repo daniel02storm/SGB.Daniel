@@ -13,12 +13,16 @@ public class Enemy : Danger
     public float StompHeight = 0.5f;
     private SpriteRenderer enemySprite;
     private bool isDying;
+    public float AttackRange = 1f;
+    public float DeathTime = 1.3f;
+    private Animator anim;
 
     void Start()
     {
         startPlace = transform.position.x;
         RB = GetComponent<Rigidbody2D>();
         enemySprite = GetComponentInChildren<SpriteRenderer>();
+        anim = GetComponentInChildren<Animator>();
         if (PlayerPrefs.GetInt("Assist", 0) == 1)
             ZoomSpeed = ZoomSpeed * 0.5f;
     }
@@ -36,6 +40,9 @@ public class Enemy : Danger
             WalkPast();
         else
             RunAtVictim();
+
+        anim.Play(distance < AttackRange ? "attack" : "walk");
+        enemySprite.flipX = RB.linearVelocity.x < 0;
 
         if (transform.position.y < -20f)
             Destroy(gameObject);
@@ -59,13 +66,24 @@ public class Enemy : Danger
         else
             RB.linearVelocity = new Vector2(-ZoomSpeed, RB.linearVelocity.y);
     }
+
+    void OnDisable()
+    {
+        if (isDying) return;
+        if (RB != null)
+            RB.linearVelocity = Vector2.zero;
+        if (anim != null && anim.isActiveAndEnabled)
+            anim.Play("idle");
+    }
+
     public void Die()
     {
         if (isDying) return;
         isDying = true;
         RB.linearVelocity = Vector2.zero;
         RB.simulated = false;
-        StartCoroutine(BlinkThenDestroy());
+        anim.Play("death");
+        Destroy(gameObject, DeathTime);
     }
 
     private IEnumerator BlinkThenDestroy()

@@ -11333,6 +11333,7 @@ GameObject:
   - component: {fileID: 1930898484}
   - component: {fileID: 1930898486}
   - component: {fileID: 1930898485}
+  - component: {fileID: 1930898487}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -11406,8 +11407,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -11459,6 +11460,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1930898483}
   m_CullTransparentMesh: 1
+--- !u!114 &1930898487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1930898483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7efc4e7a8b07f244ba8a4a5cb36150a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RainbowButton
+  Speed: 0.5
 --- !u!1 &1940744937
 GameObject:
   m_ObjectHideFlags: 0
@@ -12673,6 +12687,7 @@ MonoBehaviour:
   JumpSound: {fileID: 8300000, guid: f55c948cd07152741bb02afb212ca127, type: 3}
   DeathSound: {fileID: 8300000, guid: ed0c6813b7f36474482fae8a96fe6b2f, type: 3}
   WinSound: {fileID: 8300000, guid: cac37500265819941aa5b4ebc6427d0e, type: 3}
+  BounceSound: {fileID: 8300000, guid: 4cfa2e1aa70bbf94d8e43ec4e10b2975, type: 3}
 --- !u!4 &2076875190
 Transform:
   m_ObjectHideFlags: 0

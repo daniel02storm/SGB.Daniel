@@ -7,6 +7,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip JumpSound;
     public AudioClip DeathSound;
     public AudioClip WinSound;
+    public AudioClip BounceSound;
 
     void Awake()
     {
@@ -24,5 +25,9 @@ public class AudioManager : MonoBehaviour
     public void WinPlay()
     {
         Source.PlayOneShot(WinSound);
+    }
+    public void BouncePlay()
+    {
+        Source.PlayOneShot(BounceSound);
     }
 }
