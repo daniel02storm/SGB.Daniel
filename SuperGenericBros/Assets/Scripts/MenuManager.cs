@@ -24,6 +24,10 @@ public class MenuManager : MonoBehaviour
     {
         SceneManager.LoadSceneAsync(GameScene);
     }
+    public void StartTutorial()
+    {
+        SceneManager.LoadSceneAsync("Tutorial");
+    }
     public void SetFullscreen(bool value)
     {
         Screen.fullScreen = value;

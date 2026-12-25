@@ -31,7 +31,10 @@ public class GameManager : MonoBehaviour
     {
         Player.Died += Lose;
         allDangers.AddRange(FindObjectsByType<Danger>(FindObjectsSortMode.None));
-        StatusText.text = "Find the coin!";
+
+        if (StatusText != null)
+            StatusText.text = "Find the coin!";
+        
         RestartButton.SetActive(false);
         MenuButton.SetActive(false);
         PausePanel.SetActive(false);
@@ -66,7 +69,10 @@ public class GameManager : MonoBehaviour
         GameState = State.Won;
         StopDangers();
         AudioManager.Instance.WinPlay();
-        StatusText.text = "You did it!\nTime: " + playTime.ToString("F1") + "s!"; Debug.Log("Win");
+
+        if (StatusText != null)
+            StatusText.text = "You did it!\nTime: " + playTime.ToString("F1") + "s";
+
         RestartButton.SetActive(true);
         MenuButton.SetActive(true);
 

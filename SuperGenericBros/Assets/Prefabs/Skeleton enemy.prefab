@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Skeleton enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: 1e49415c01fbc5845874cfaa42cb6dc7, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 1e49415c01fbc5845874cfaa42cb6dc7, type: 3}
       propertyPath: m_LocalScale.x
       value: 4
@@ -206,6 +210,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   Victim: {fileID: 0}
   ZoomSpeed: 2
-  StompHeight: 0.5
+  StompHeight: 1.8
   AttackRange: 1
   DeathTime: 1.3
